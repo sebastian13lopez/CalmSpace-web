@@ -1,0 +1,13 @@
+# Solo se publica la web: todo lo demás queda fuera
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/css/
+!/js/
+!/assets/
+!/capturas/
+
+# Capturas que la página no muestra
+/capturas/01-bienvenida.png
+/capturas/02-intereses.png

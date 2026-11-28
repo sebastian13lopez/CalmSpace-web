@@ -1,0 +1,3 @@
+Logos de Simple Icons 16.38.1 (https://simpleicons.org), descargados desde cdnjs.
+Iconos publicados bajo CC0 1.0. Solo se cambió el color de relleno.
+Cada marca pertenece a su propietario y aquí se usa para nombrar la tecnología.

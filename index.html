@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalmSpace · Tu bienestar emocional, en buenas manos</title>
+  <meta name="description" content="Una app móvil de bienestar emocional que conecta pacientes con psicólogos.">
+  <link rel="icon" href="assets/logo-azul.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>
+    /* La animación de entrada solo existe con JavaScript y si se permite movimiento */
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'con-intro';
+  </script>
+</head>
+<body>
+  <div class="intro">
+    <div class="intro-centro" aria-hidden="true">
+      <div class="intro-emblema">
+        <span class="intro-onda"></span><span class="intro-onda"></span><span class="intro-onda"></span>
+        <span class="intro-brillo"></span>
+        <img class="intro-logo" src="assets/logo-blanco.png" alt="" width="190" height="164">
+        <span class="intro-cara"><img src="assets/animo/muy_mal.svg" alt=""></span>
+        <span class="intro-cara"><img src="assets/animo/mal.svg" alt=""></span>
+        <span class="intro-cara"><img src="assets/animo/regular.svg" alt=""></span>
+        <span class="intro-cara"><img src="assets/animo/bien.svg" alt=""></span>
+        <span class="intro-cara"><img src="assets/animo/excelente.svg" alt=""></span>
+      </div>
+      <p class="intro-nombre"><span>C</span><span>a</span><span>l</span><span>m</span><span>S</span><span>p</span><span>a</span><span>c</span><span>e</span></p>
+      <p class="intro-frase">Tu bienestar emocional, en buenas manos</p>
+    </div>
+    <button type="button" class="intro-omitir">Omitir</button>
+  </div>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="barra-interior">
+      <a class="barra-marca" href="#inicio">
+        <span class="logos">
+          <img class="logo-azul" src="assets/logo-azul.svg" alt="" width="32" height="29">
+          <img class="logo-claro" src="assets/logo-blanco.png" alt="" width="32" height="29">
+        </span>
+        <span>CalmSpace</span>
+      </a>
+      <button class="barra-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav id="menu" class="menu" aria-label="Secciones">
+        <ul>
+          <li><a href="#problema">Problema</a></li>
+          <li><a href="#funciones">Funciones</a></li>
+          <li><a href="#tecnologias">Tecnologías</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+        </ul>
+      </nav>
+    </div>
+    <span class="progreso" aria-hidden="true"></span>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- Portada -->
+    <section id="inicio" class="portada" aria-labelledby="titulo-portada">
+      <div class="fondo" aria-hidden="true">
+        <div class="capa" data-parallax="0.18"><span class="aurora aurora-1"></span><span class="aurora aurora-3"></span></div>
+        <div class="capa" data-parallax="0.3"><span class="aurora aurora-2"></span></div>
+        <div class="suelo"><i></i></div>
+        <div class="capa particulas" data-parallax="0.12"></div>
+        <span class="foco"></span>
+      </div>
+      <div class="olas" aria-hidden="true">
+        <svg class="ola-a" viewBox="0 0 2880 120" preserveAspectRatio="none"><path class="ola-1" d="M0 64C240 24 480 24 720 64C960 104 1200 104 1440 64C1680 24 1920 24 2160 64C2400 104 2640 104 2880 64V120H0Z"/></svg>
+        <svg class="ola-b" viewBox="0 0 2880 120" preserveAspectRatio="none"><path class="ola-2" d="M0 64C240 24 480 24 720 64C960 104 1200 104 1440 64C1680 24 1920 24 2160 64C2400 104 2640 104 2880 64V120H0Z"/></svg>
+        <svg class="ola-c" viewBox="0 0 2880 120" preserveAspectRatio="none"><path class="ola-3" d="M0 64C240 24 480 24 720 64C960 104 1200 104 1440 64C1680 24 1920 24 2160 64C2400 104 2640 104 2880 64V120H0Z"/></svg>
+      </div>
+
+      <div class="contenedor portada-rejilla">
+        <div class="portada-texto">
+          <p class="marca entra entra-1">
+            <img src="assets/logo-blanco.png" alt="" width="72" height="62">
+            <span>CalmSpace</span>
+          </p>
+          <h1 id="titulo-portada">
+            <span class="linea"><span>Tu bienestar</span></span>
+            <span class="linea"><span>emocional,</span></span>
+            <span class="linea"><span>en buenas manos</span></span>
+          </h1>
+          <p class="portada-apoyo entra entra-3">Una app móvil de bienestar emocional que conecta pacientes con psicólogos.</p>
+          <p class="acciones entra entra-4">
+            <a class="boton boton-claro" href="#funciones">Ver funciones</a>
+            <a class="boton boton-cristal" href="#problema">Conocer el problema</a>
+          </p>
+          <p class="chips entra entra-5">
+            <a class="chip" href="#funciones">Paciente</a>
+            <a class="chip" href="#funciones">Psicólogo</a>
+            <a class="chip" href="#funciones">Administrador</a>
+          </p>
+        </div>
+
+        <figure class="escena3d">
+          <div class="giro">
+            <span class="halo" aria-hidden="true"></span>
+            <span class="orbita" aria-hidden="true"><i></i></span>
+            <span class="orbita orbita-2" aria-hidden="true"><i></i></span>
+            <div class="vuelo vuelo-centro">
+              <div class="llega"><div class="flota">
+                <div class="celular">
+                  <div class="pantalla" data-falta="Captura no disponible">
+                    <img src="capturas/03-paciente-inicio.png" width="1179" height="2556"
+                         alt="Inicio del paciente con las cinco caritas de ánimo, el resumen de la semana, la racha y la próxima cita.">
+                  </div>
+                </div>
+              </div></div>
+            </div>
+            <div class="vuelo vuelo-izq">
+              <div class="llega"><div class="flota">
+                <div class="celular">
+                  <div class="pantalla" data-falta="Captura no disponible">
+                    <img src="capturas/11-psicologo-inicio.png" width="1179" height="2556"
+                         alt="Inicio del psicólogo con la próxima sesión, las citas del día, pacientes y mensajes.">
+                  </div>
+                </div>
+              </div></div>
+            </div>
+            <div class="vuelo vuelo-der">
+              <div class="llega"><div class="flota">
+                <div class="celular">
+                  <div class="pantalla" data-falta="Captura no disponible">
+                    <img src="capturas/18-admin-panel.png" width="1179" height="2556"
+                         alt="Panel del administrador con totales, solicitudes por revisar y registros recientes.">
+                  </div>
+                </div>
+              </div></div>
+            </div>
+            <span class="cara cara-1" aria-hidden="true"><img src="assets/animo/muy_mal.svg" alt=""></span>
+            <span class="cara cara-2" aria-hidden="true"><img src="assets/animo/mal.svg" alt=""></span>
+            <span class="cara cara-3" aria-hidden="true"><img src="assets/animo/regular.svg" alt=""></span>
+            <span class="cara cara-4" aria-hidden="true"><img src="assets/animo/bien.svg" alt=""></span>
+            <span class="cara cara-5" aria-hidden="true"><img src="assets/animo/excelente.svg" alt=""></span>
+          </div>
+          <figcaption><span>Datos de demostración</span></figcaption>
+        </figure>
+      </div>
+
+    </section>
+
+    <!-- Problema -->
+    <section id="problema" class="problema" aria-labelledby="titulo-problema">
+      <div class="contenedor">
+        <h2 id="titulo-problema" data-aparece>Cuidar el ánimo no siempre es fácil</h2>
+
+        <div class="datos">
+          <div class="dato dato-mundo">
+            <p>
+              <strong class="cifra"><span class="solo-lector">Más de mil millones</span><span aria-hidden="true">Más de <span class="num" data-contar="1000">1.000</span> millones</span></strong>
+              de personas en el mundo viven con un trastorno mental.
+            </p>
+            <p class="cita">(Chau et al., 2025)</p>
+          </div>
+
+          <div class="dato dato-tercio">
+            <div class="tercio" aria-hidden="true">
+              <svg class="lleno" viewBox="0 0 48 64"><circle cx="24" cy="14" r="13"/><path d="M24 31c-13 0-22 9-22 22v6c0 3 2 5 5 5h34c3 0 5-2 5-5v-6c0-13-9-22-22-22Z"/></svg>
+              <svg viewBox="0 0 48 64"><circle cx="24" cy="14" r="13"/><path d="M24 31c-13 0-22 9-22 22v6c0 3 2 5 5 5h34c3 0 5-2 5-5v-6c0-13-9-22-22-22Z"/></svg>
+              <svg viewBox="0 0 48 64"><circle cx="24" cy="14" r="13"/><path d="M24 31c-13 0-22 9-22 22v6c0 3 2 5 5 5h34c3 0 5-2 5-5v-6c0-13-9-22-22-22Z"/></svg>
+            </div>
+            <p><strong class="cifra">Solo un tercio</strong> de las personas con depresión recibe atención formal.</p>
+            <p class="cita">(WHO, 2025a, 2025b)</p>
+          </div>
+
+          <div class="dato dato-colombia">
+            <h3>En Colombia</h3>
+            <ul class="barras">
+              <li>
+                <p><strong class="cifra"><span class="solo-lector">66,3&nbsp;%</span><span aria-hidden="true"><span class="num" data-contar="66.3" data-dec="1">66,3</span>&nbsp;%</span></strong> de los adultos ha enfrentado un problema de salud mental.</p>
+                <span class="barra-dato" aria-hidden="true"><i style="--v:.663"></i></span>
+                <p class="cita">(Bridge et al., 2025; Ministry of Health and Social Protection, 2023)</p>
+              </li>
+              <li>
+                <p><strong class="cifra"><span class="solo-lector">75,4&nbsp;%</span><span aria-hidden="true"><span class="num" data-contar="75.4" data-dec="1">75,4</span>&nbsp;%</span></strong> de las mujeres de 18 a 24 años lo ha enfrentado.</p>
+                <span class="barra-dato" aria-hidden="true"><i style="--v:.754"></i></span>
+                <p class="cita">(Bridge et al., 2025; Ministry of Health and Social Protection, 2023)</p>
+              </li>
+            </ul>
+            <p class="eje" aria-hidden="true"><span>0&nbsp;%</span><span>50&nbsp;%</span><span>100&nbsp;%</span></p>
+            <p class="especialistas">Faltan especialistas en zonas rurales y dispersas como Norte de Santander.</p>
+            <p class="cita">(Bridge et al., 2025; Ministry of Health and Social Protection, 2023)</p>
+          </div>
+        </div>
+
+        <div class="agrava" data-aparece>
+          <h3>Qué agrava el malestar</h3>
+          <ul>
+            <li>
+              <p>El costo de las consultas y la distancia.</p>
+              <p class="cita">(Vomhof et al., 2026)</p>
+            </li>
+            <li>
+              <p>La falta de seguimiento emocional entre sesiones.</p>
+              <p class="cita">(Colombo et al., 2026; McCarthy et al., 2024)</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solución -->
+    <section id="solucion" class="solucion" aria-labelledby="titulo-solucion">
+      <div class="contenedor solucion-rejilla">
+        <div class="solucion-texto" data-aparece>
+          <h2 id="titulo-solucion">CalmSpace lo reúne en un solo lugar</h2>
+          <p>Buscar psicólogo, agendar, conversar y seguir el estado de ánimo suele estar disperso. CalmSpace lo junta en una app.</p>
+          <p><b>Para quién:</b> personas que quieren cuidar su ánimo y recibir acompañamiento, psicólogos que gestionan su consulta y un administrador.</p>
+          <p class="aviso"><b>Aviso:</b> CalmSpace no reemplaza la atención profesional ni la atención de emergencia.</p>
+        </div>
+
+        <div class="reunir">
+          <p class="reunir-marca" aria-hidden="true">
+            <img src="assets/logo-azul.svg" alt="" width="36" height="32">
+            <span>CalmSpace</span>
+          </p>
+          <ul>
+            <li class="pieza">
+              <img src="assets/iconos/buscar.svg" alt="" width="40" height="40">
+              <h3>Buscar</h3>
+              <p>Un catálogo de psicólogos con búsqueda y filtros.</p>
+            </li>
+            <li class="pieza">
+              <img src="assets/iconos/agenda.svg" alt="" width="40" height="40">
+              <h3>Agendar</h3>
+              <p>Citas en los horarios libres de cada psicólogo.</p>
+            </li>
+            <li class="pieza">
+              <img src="assets/iconos/mensajes.svg" alt="" width="40" height="40">
+              <h3>Conversar</h3>
+              <p>Chat con los psicólogos con quienes hay una cita.</p>
+            </li>
+            <li class="pieza">
+              <img src="assets/animo/bien.svg" alt="" width="40" height="40">
+              <h3>Seguir el ánimo</h3>
+              <p>Un registro con cinco caritas, historial y gráfica semanal.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funciones por rol y galería -->
+    <section id="funciones" class="funciones" aria-labelledby="titulo-funciones">
+      <div class="contenedor">
+        <h2 id="titulo-funciones" data-aparece>Una app, tres roles</h2>
+
+        <div class="roles" aria-label="Elegir rol"></div>
+
+        <div class="vitrina">
+          <div class="paneles">
+
+            <div class="panel" id="rol-paciente">
+              <h3 class="panel-titulo">Paciente</h3>
+              <ul class="lista">
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/corazon_pulso.svg" alt="" width="24" height="24">
+                  <h4>Registrar el ánimo</h4>
+                  <p>Cinco caritas para anotar cómo va el día, con historial, gráfica semanal, resumen de la semana y racha.</p>
+                  <div class="tomas">
+                    <img src="capturas/04-paciente-animo.png" width="1179" height="2556" loading="lazy" data-pie="Estado de ánimo" alt="Gráfica semanal de ánimo, promedio, registros, racha y lista de registros recientes.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/campana.svg" alt="" width="24" height="24">
+                  <h4>Apoyo diario</h4>
+                  <p>Notificaciones por tema, programadas en el propio celular. Solo en móvil; los mensajes son provisionales.</p>
+                  <div class="tomas">
+                    <img src="capturas/05-apoyo-diario.png" width="1179" height="2556" loading="lazy" data-pie="Apoyo diario" alt="Panel para activar mensajes, elegir un tema y los momentos del día.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/buscar.svg" alt="" width="24" height="24">
+                  <h4>Encontrar un psicólogo</h4>
+                  <p>Búsqueda por nombre o especialidad, filtros por tema, especialidad y modalidad, y el perfil de cada uno.</p>
+                  <div class="tomas">
+                    <img src="capturas/06-buscar-psicologos.png" width="1179" height="2556" loading="lazy" data-pie="Buscar psicólogos" alt="Buscador, filtros por tema y lista de psicólogos con su especialidad.">
+                    <img src="capturas/07-detalle-psicologo.png" width="1179" height="2556" loading="lazy" data-pie="Perfil del psicólogo" alt="Perfil con especialidad, experiencia, modalidad, precio por sesión y botón para agendar.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/agenda.svg" alt="" width="24" height="24">
+                  <h4>Agendar una cita</h4>
+                  <p>Se elige entre los horarios libres. Después se ven las próximas citas, el detalle con el enlace externo de videollamada y el historial.</p>
+                  <div class="tomas">
+                    <img src="capturas/08-agendar.png" width="1179" height="2556" loading="lazy" data-pie="Agendar cita" alt="Selección de fecha y hora libre, con el botón Confirmar cita.">
+                    <img src="capturas/09-paciente-citas.png" width="1179" height="2556" loading="lazy" data-pie="Mis citas" alt="Próxima sesión destacada, otras citas e historial.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/mensajes.svg" alt="" width="24" height="24">
+                  <h4>Conversar</h4>
+                  <p>Chat con los psicólogos con quienes tiene cita, con mensajes leídos y sin leer.</p>
+                  <div class="tomas">
+                    <img src="capturas/10-chat.png" width="1179" height="2556" loading="lazy" data-pie="Chat" alt="Conversación entre paciente y psicóloga, con hora y marcas de lectura.">
+                  </div>
+                </li>
+              </ul>
+              <p class="ademas">Además: registro en dos pasos con intereses, inicio de sesión, recuperación de contraseña por correo, perfil, foto, datos personales, cambio de contraseña y cierre de sesión.</p>
+            </div>
+
+            <div class="panel" id="rol-psicologo">
+              <h3 class="panel-titulo">Psicólogo</h3>
+              <ul class="lista">
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/inicio.svg" alt="" width="24" height="24">
+                  <h4>El día de un vistazo</h4>
+                  <p>El inicio muestra la próxima sesión.</p>
+                  <div class="tomas">
+                    <img src="capturas/11-psicologo-inicio.png" width="1179" height="2556" loading="lazy" data-pie="Inicio del psicólogo" alt="Próxima sesión, citas del día, pacientes, mensajes y aviso de ánimo bajo.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/reloj.svg" alt="" width="24" height="24">
+                  <h4>Definir horarios</h4>
+                  <p>Franjas con duración y descanso, que se pueden copiar a otros días.</p>
+                  <div class="tomas">
+                    <img src="capturas/12-horarios.png" width="1179" height="2556" loading="lazy" data-pie="Horarios" alt="Días disponibles, franjas horarias, duración de la sesión y descanso.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/agenda.svg" alt="" width="24" height="24">
+                  <h4>Organizar las citas</h4>
+                  <p>Vista por semana con enlace de videollamada, asistencia, cancelación con motivo y nota de sesión.</p>
+                  <div class="tomas">
+                    <img src="capturas/13-psicologo-citas.png" width="1179" height="2556" loading="lazy" data-pie="Citas de la semana" alt="Calendario semanal con citas confirmadas y espacios disponibles.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/perfil.svg" alt="" width="24" height="24">
+                  <h4>Acompañar a cada paciente</h4>
+                  <p>Búsqueda, aviso de ánimo bajo y una ficha con bienestar, historial y notas del psicólogo.</p>
+                  <div class="tomas">
+                    <img src="capturas/14-pacientes.png" width="1179" height="2556" loading="lazy" data-pie="Pacientes" alt="Lista de pacientes con búsqueda, filtros y último estado de ánimo.">
+                    <img src="capturas/15-detalle-paciente.png" width="1179" height="2556" loading="lazy" data-pie="Ficha del paciente" alt="Gráfica de ánimo de 30 días, notas de sesión e historial de citas.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/grafica.svg" alt="" width="24" height="24">
+                  <h4>Revisar la actividad</h4>
+                  <p>«Tu actividad» resume pacientes, citas y horas. Los ingresos son estimados según las sesiones realizadas.</p>
+                  <div class="tomas">
+                    <img src="capturas/17-actividad.png" width="1179" height="2556" loading="lazy" data-pie="Tu actividad" alt="Pacientes activos, citas completadas, horas de atención y citas por día.">
+                    <img src="capturas/16-ingresos.png" width="1179" height="2556" loading="lazy" data-pie="Ingresos estimados" alt="Estimado del mes según sesiones realizadas, gráfica de seis meses y detalle por paciente.">
+                  </div>
+                </li>
+              </ul>
+              <p class="ademas">Además: registro profesional con cédula. El perfil lo revisa un administrador; mientras tanto queda en revisión y, si es rechazado, el psicólogo ve el motivo. También hay chat y un perfil con descripción, áreas de atención y valor por sesión.</p>
+            </div>
+
+            <div class="panel" id="rol-admin">
+              <h3 class="panel-titulo">Administrador</h3>
+              <ul class="lista">
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/grafica.svg" alt="" width="24" height="24">
+                  <h4>Panel general</h4>
+                  <p>Totales, solicitudes pendientes y registros recientes.</p>
+                  <div class="tomas">
+                    <img src="capturas/18-admin-panel.png" width="1179" height="2556" loading="lazy" data-pie="Panel del administrador" alt="Totales, solicitudes por revisar y registros recientes.">
+                  </div>
+                </li>
+                <li class="funcion">
+                  <img class="icono" src="assets/iconos/usuario_check.svg" alt="" width="24" height="24">
+                  <h4>Revisar perfiles</h4>
+                  <p>Aprueba o rechaza cada solicitud de psicólogo con un motivo y guarda el historial de la decisión.</p>
+                  <div class="tomas">
+                    <img src="capturas/19-admin-solicitud.png" width="1179" height="2556" loading="lazy" data-pie="Revisión de una solicitud" alt="Datos declarados por una psicóloga y botones Aprobar y Rechazar.">
+                  </div>
+                </li>
+              </ul>
+              <p class="ademas">Además: lista de usuarios con búsqueda y filtros, solo de consulta. Sus pantallas no consultan ánimo, intereses, mensajes ni notas de pacientes. El rol se asigna a mano; no se registra desde la app.</p>
+            </div>
+          </div>
+
+          <div class="visor">
+            <div class="visor-escena" aria-hidden="true">
+              <div class="vaiven"><div class="carrusel"></div></div>
+            </div>
+            <p class="visor-pie"></p>
+            <div class="avance" aria-hidden="true"></div>
+            <div class="controles">
+              <button type="button" class="control anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <span class="cuenta"></span>
+              <button type="button" class="control siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              <button type="button" class="control reproducir" aria-label="Pausar"><svg class="ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></button>
+            </div>
+            <p class="nota-demo">Datos de demostración. Capturas de la versión web.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tecnologías -->
+    <section id="tecnologias" class="tecnologias" aria-labelledby="titulo-tecnologias">
+      <div class="contenedor">
+        <h2 id="titulo-tecnologias" data-aparece>Con qué está hecha</h2>
+        <div class="tec-rejilla">
+          <div class="pila" aria-hidden="true">
+            <div class="pila-flota"><div class="pila-giro">
+              <div class="losa losa-4">Plataformas</div>
+              <div class="losa losa-3">Paquetes</div>
+              <div class="losa losa-2">Servicios</div>
+              <div class="losa losa-1"><img src="assets/logo-azul.svg" alt="" width="120" height="107">Aplicación</div>
+            </div></div>
+          </div>
+          <ul class="tec">
+            <li data-capa="1">
+              <span class="tec-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+              <h3>Aplicación</h3>
+              <p class="etiquetas"><span><img src="assets/logos/flutter.svg" alt="" width="18" height="18">Flutter</span> <span><img src="assets/logos/dart.svg" alt="" width="18" height="18">Dart</span> <span><img src="assets/logos/materialdesign.svg" alt="" width="18" height="18">Material&nbsp;3</span></p>
+            </li>
+            <li data-capa="2">
+              <span class="tec-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17 18.5Z"/></svg></span>
+              <h3>Servicios</h3>
+              <p class="etiquetas"><span><img src="assets/logos/firebase.svg" alt="" width="18" height="18">Firebase Authentication</span> <span><img src="assets/logos/firebase.svg" alt="" width="18" height="18">Cloud Firestore</span></p>
+            </li>
+            <li data-capa="3">
+              <span class="tec-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+              <h3>Paquetes</h3>
+              <p class="etiquetas"><span>provider</span> <span>flutter_svg</span> <span>google_fonts</span> <span>image_picker</span> <span>url_launcher</span> <span>flutter_local_notifications</span></p>
+            </li>
+            <li data-capa="4">
+              <span class="tec-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <h3>Plataformas</h3>
+              <p class="etiquetas"><span><img src="assets/logos/android.svg" alt="" width="18" height="18">Android</span> <span><img src="assets/logos/googlechrome.svg" alt="" width="18" height="18">Chrome</span></p>
+              <p>Versión Android (APK) generada; también corre en Chrome.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="cinta" aria-hidden="true">
+        <div class="cinta-pista">
+          <span class="marca-tec"><img src="assets/logos/flutter.svg" alt="" width="40" height="40">Flutter</span>
+          <span class="marca-tec"><img src="assets/logos/dart.svg" alt="" width="40" height="40">Dart</span>
+          <span class="marca-tec"><img src="assets/logos/materialdesign.svg" alt="" width="40" height="40">Material&nbsp;3</span>
+          <span class="marca-tec"><img src="assets/logos/firebase.svg" alt="" width="40" height="40">Firebase</span>
+          <span class="marca-tec"><img src="assets/logos/android.svg" alt="" width="40" height="40">Android</span>
+          <span class="marca-tec"><img src="assets/logos/googlechrome.svg" alt="" width="40" height="40">Chrome</span>
+          <span class="marca-tec repetida"><img src="assets/logos/flutter.svg" alt="" width="40" height="40">Flutter</span>
+          <span class="marca-tec repetida"><img src="assets/logos/dart.svg" alt="" width="40" height="40">Dart</span>
+          <span class="marca-tec repetida"><img src="assets/logos/materialdesign.svg" alt="" width="40" height="40">Material&nbsp;3</span>
+          <span class="marca-tec repetida"><img src="assets/logos/firebase.svg" alt="" width="40" height="40">Firebase</span>
+          <span class="marca-tec repetida"><img src="assets/logos/android.svg" alt="" width="40" height="40">Android</span>
+          <span class="marca-tec repetida"><img src="assets/logos/googlechrome.svg" alt="" width="40" height="40">Chrome</span>
+          <span class="marca-tec repetida"><img src="assets/logos/flutter.svg" alt="" width="40" height="40">Flutter</span>
+          <span class="marca-tec repetida"><img src="assets/logos/dart.svg" alt="" width="40" height="40">Dart</span>
+          <span class="marca-tec repetida"><img src="assets/logos/materialdesign.svg" alt="" width="40" height="40">Material&nbsp;3</span>
+          <span class="marca-tec repetida"><img src="assets/logos/firebase.svg" alt="" width="40" height="40">Firebase</span>
+          <span class="marca-tec repetida"><img src="assets/logos/android.svg" alt="" width="40" height="40">Android</span>
+          <span class="marca-tec repetida"><img src="assets/logos/googlechrome.svg" alt="" width="40" height="40">Chrome</span>
+          <span class="marca-tec repetida"><img src="assets/logos/flutter.svg" alt="" width="40" height="40">Flutter</span>
+          <span class="marca-tec repetida"><img src="assets/logos/dart.svg" alt="" width="40" height="40">Dart</span>
+          <span class="marca-tec repetida"><img src="assets/logos/materialdesign.svg" alt="" width="40" height="40">Material&nbsp;3</span>
+          <span class="marca-tec repetida"><img src="assets/logos/firebase.svg" alt="" width="40" height="40">Firebase</span>
+          <span class="marca-tec repetida"><img src="assets/logos/android.svg" alt="" width="40" height="40">Android</span>
+          <span class="marca-tec repetida"><img src="assets/logos/googlechrome.svg" alt="" width="40" height="40">Chrome</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipo -->
+    <section id="equipo" class="equipo" aria-labelledby="titulo-equipo">
+      <img class="marca-agua" src="assets/logo-blanco.png" alt="" aria-hidden="true">
+      <div class="contenedor">
+        <h2 id="titulo-equipo" data-aparece>El equipo</h2>
+        <ul class="integrantes">
+          <li data-aparece>
+            <span class="retrato"><img src="assets/equipo/sebastian-lopez.jpg" width="600" height="750" loading="lazy" alt="Foto de Sebastián López"></span>
+            <span class="nombre">Sebastián López</span>
+          </li>
+          <li data-aparece>
+            <span class="retrato"><img src="assets/equipo/marcos-castellanos.jpg" width="600" height="750" loading="lazy" alt="Foto de Marcos Castellanos"></span>
+            <span class="nombre">Marcos Castellanos</span>
+          </li>
+          <li data-aparece>
+            <span class="retrato"><img src="assets/equipo/wilmer-casadiegos.jpg" width="600" height="750" loading="lazy" alt="Foto de Wilmer Casadiegos"></span>
+            <span class="nombre">Wilmer Casadiegos</span>
+          </li>
+        </ul>
+        <div class="ficha" data-aparece>
+          <p>UFPS Ocaña (UFPSO)<br>Ingeniería de Sistemas, Proyecto Integrador II</p>
+          <p>Docente: Anderson Coronel</p>
+          <p class="feria">Feria de Proyectos<br>30 de noviembre de 2026, UFPSO</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-rejilla">
+        <div class="pie-lema">
+          <p class="pie-logo">
+            <img src="assets/logo-blanco.png" alt="" width="56" height="48">
+            <span>CalmSpace</span>
+          </p>
+          <p class="pie-marca">Tu bienestar emocional, en buenas manos.</p>
+        </div>
+        <nav class="pie-columna" aria-labelledby="pie-secciones">
+          <h2 id="pie-secciones">Secciones</h2>
+          <ul>
+            <li><a href="#problema">Problema</a></li>
+            <li><a href="#funciones">Funciones</a></li>
+            <li><a href="#tecnologias">Tecnologías</a></li>
+            <li><a href="#equipo">Equipo</a></li>
+          </ul>
+        </nav>
+        <div class="pie-columna">
+          <h2>El proyecto</h2>
+          <p>Feria de Proyectos<br>30 de noviembre de 2026, UFPSO</p>
+          <p>Ingeniería de Sistemas<br>Proyecto Integrador II</p>
+        </div>
+      </div>
+      <div class="pie-final">
+        <p class="pie-aviso">CalmSpace no reemplaza la atención profesional ni la atención de emergencia.</p>
+        <a class="subir" href="#inicio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+          Volver arriba
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="pausa-global" type="button" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones" hidden>
+    <svg class="ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg>
+  </button>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/efectos.js"></script>
+</body>
+</html>
