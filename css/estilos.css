@@ -102,6 +102,14 @@ main:focus { outline: none; }
   .barra.plegable .menu ul { flex-direction: column; padding-block: 8px; }
 }
 
+/* En el celular el menú va pegado arriba y opaco, para que nada se asome detrás */
+@media (max-width: 679px) {
+  .barra.plegable { padding-top: 0; border-radius: 0 0 22px 22px; background-color: #fff; box-shadow: 0 12px 28px -16px rgba(11, 42, 91, .5); transition: background-color .3s ease; }
+  .barra.plegable .barra-interior { width: 100%; border-radius: inherit; }
+  .barra.plegable .barra-interior::before, .barra.plegable .barra-interior::after { content: none; }
+  .barra.plegable.arriba:not(.abierta) { background-color: #0B2A5B; box-shadow: none; }
+}
+
 /* ---------- Celular con volumen ---------- */
 .celular {
   --ancho: 260px;
@@ -119,7 +127,9 @@ main:focus { outline: none; }
 /* Capas traseras que dan grosor (las crea el JavaScript) */
 .canto { position: absolute; inset: 0; border-radius: inherit; background: #24365E; pointer-events: none; }
 .canto:last-of-type { box-shadow: 0 30px 60px -10px rgba(3, 14, 40, .6); }
-.pantalla { position: relative; overflow: hidden; aspect-ratio: 1179 / 2556; border-radius: calc(var(--ancho) * .115); background: var(--fondo); }
+.celular.sin-canto { box-shadow: inset 0 0 0 1px #A8BEEA, inset 0 0 0 2.5px #2A3F70, inset 0 0 0 3.5px #050B18, 0 0 0 1.5px #38508A, 0 3px 0 1.5px #101C36, 0 26px 44px -14px rgba(3, 14, 40, .6); }
+.vuelo-centro { z-index: 2; }
+.pantalla { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 1179 / 2556; border-radius: calc(var(--ancho) * .115); background: var(--fondo); }
 .pantalla img { width: 100%; height: 100%; object-fit: cover; }
 .pantalla.falta img { display: none; }
 .pantalla.falta::after { content: attr(data-falta); position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--secundario); font-size: .875rem; overflow-wrap: anywhere; }

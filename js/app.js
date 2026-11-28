@@ -38,7 +38,11 @@
   });
 
   /* Grosor de los celulares */
+  /* Las capas que dan grosor solo se usan en computador con Chrome, Edge o Firefox.
+     En celulares y en Safari se pintan encima de la pantalla y la tapan. */
+  var conGrosor = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !/Apple/.test(navigator.vendor);
   function darGrosor(celular) {
+    if (!conGrosor) { celular.classList.add('sin-canto'); return; }
     function pieza(clase, z, color) {
       var el = document.createElement('span');
       el.className = clase;
