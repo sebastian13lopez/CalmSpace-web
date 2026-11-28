@@ -63,28 +63,6 @@
       deshacer.push(function () { titulo.textContent = texto; });
     });
 
-    /* Problema: tarjetas en 3D, cifras que suben y gráficas que crecen */
-    gsap.from('.dato', { y: 70, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.13, clearProps: 'transform,opacity', scrollTrigger: alVer('.datos', 'top 82%') });
-    todos('.num').forEach(function (num) {
-      var meta = parseFloat(num.getAttribute('data-contar'));
-      var decimales = Number(num.getAttribute('data-dec') || 0);
-      var cuenta = { v: 0 };
-      var final = num.textContent;
-      num.textContent = formatear(0, decimales);
-      gsap.to(cuenta, {
-        v: meta, duration: 2, delay: 0.25, ease: 'power3.out', scrollTrigger: alVer(num.closest('.dato'), 'top 82%'),
-        onUpdate: function () { num.textContent = formatear(cuenta.v, decimales); }
-      });
-      deshacer.push(function () { num.textContent = final; });
-    });
-    gsap.from('.barra-dato i', { scaleX: 0, duration: 1.6, delay: 0.45, ease: 'expo.out', stagger: 0.18, scrollTrigger: alVer('.dato-colombia', 'top 82%') });
-    todos('.barra-dato').forEach(function (barraDato, i) {
-      var destello = crear('b', 'barra-destello', barraDato);
-      gsap.fromTo(destello, { xPercent: -120 }, { xPercent: 520, duration: 1.4, delay: 1.5 + i * 0.2, ease: 'power2.inOut', repeat: 1, repeatDelay: 1.2, scrollTrigger: alVer('.dato-colombia', 'top 82%') });
-      deshacer.push(function () { destello.remove(); });
-    });
-    gsap.from('.tercio svg', { y: 36, scale: 0.4, opacity: 0, duration: 0.8, delay: 0.35, ease: 'back.out(2.2)', stagger: 0.12, scrollTrigger: alVer('.dato-tercio', 'top 82%') });
-        gsap.from('.agrava h3, .agrava li', { x: -48, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.14, scrollTrigger: alVer('.agrava', 'top 90%') });
     gsap.from('.solucion-texto > p', { y: 28, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.1, scrollTrigger: alVer('.solucion-texto', 'top 78%') });
 
     /* Solución: las cuatro piezas vuelan en 3D hasta juntarse */
@@ -158,7 +136,7 @@
 
     /* Un brillo sigue al puntero sobre las tarjetas, sin inclinarlas */
     if (c.puntero) {
-      todos('.dato, .tec li').forEach(function (tarjeta) {
+      todos('.pb-ficha, .tec li').forEach(function (tarjeta) {
         var brillo = crear('i', 'brillo', tarjeta);
         var suave = { duration: 0.45, ease: 'power3.out' };
         var moverX = gsap.quickTo(brillo, 'x', suave);

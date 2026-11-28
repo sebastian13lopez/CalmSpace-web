@@ -394,6 +394,101 @@
     chip.addEventListener('click', function () { mostrar(r, 0); });
   });
 
+  /* Problema: tres capítulos que se turnan; las cifras suben al mostrarse */
+  (function () {
+    var caja = document.querySelector('.pb');
+    var barraTabs = caja.querySelector('.pb-tabs');
+    var paneles = todos('.pb-panel', caja);
+    var actual = 0;
+    var cuadros = [];
+
+    /* Cien cuadros por cada porcentaje */
+    todos('.gofre', caja).forEach(function (gofre) {
+      var valor = parseFloat(gofre.getAttribute('data-valor'));
+      for (var i = 0; i < 100; i++) {
+        var celda = gofre.appendChild(document.createElement('span'));
+        var parte = Math.max(0, Math.min(1, valor - i));
+        if (!parte) continue;
+        var relleno = celda.appendChild(document.createElement('i'));
+        relleno.style.setProperty('--f', parte.toFixed(2));
+        relleno.style.setProperty('--i', i);
+      }
+    });
+
+    function formatear(valor, decimales) {
+      if (decimales) return valor.toFixed(decimales).replace('.', ',');
+      return String(Math.round(valor)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+    function contar(panel) {
+      cuadros.forEach(window.cancelAnimationFrame);
+      cuadros = [];
+      todos('.num', caja).forEach(function (num) {
+        var meta = parseFloat(num.getAttribute('data-contar'));
+        var decimales = Number(num.getAttribute('data-dec') || 0);
+        var quieto = sinMovimiento.matches || raiz.classList.contains('en-pausa') || !panel.contains(num);
+        if (quieto) { num.textContent = formatear(meta, decimales); return; }
+        var comienzo = null;
+        var turno = cuadros.length;
+        function paso(ahora) {
+          if (comienzo === null) comienzo = ahora;
+          var t = Math.min(1, (ahora - comienzo) / 1600);
+          num.textContent = formatear(meta * (1 - Math.pow(1 - t, 3)), decimales);
+          if (t < 1) cuadros[turno] = window.requestAnimationFrame(paso);
+        }
+        num.textContent = formatear(0, decimales);
+        cuadros.push(window.requestAnimationFrame(paso));
+      });
+    }
+
+    var pestanas = paneles.map(function (panel, k) {
+      var tab = barraTabs.appendChild(document.createElement('button'));
+      tab.type = 'button';
+      tab.className = 'pb-tab';
+      tab.id = panel.id + '-tab';
+      tab.textContent = panel.querySelector('.pb-titulo').textContent;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      tab.appendChild(document.createElement('i')).appendChild(document.createElement('b')).setAttribute('aria-hidden', 'true');
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', function () { mostrar(k); });
+      return tab;
+    });
+    barraTabs.setAttribute('role', 'tablist');
+    barraTabs.addEventListener('keydown', function (e) {
+      var destino = e.key === 'ArrowRight' ? actual + 1 : e.key === 'ArrowLeft' ? actual - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? paneles.length - 1 : null;
+      if (destino === null) return;
+      e.preventDefault();
+      mostrar((destino + paneles.length) % paneles.length);
+      pestanas[actual].focus();
+    });
+    barraTabs.addEventListener('animationend', function (e) {
+      if (e.animationName === 'llena') mostrar((actual + 1) % paneles.length);
+    });
+
+    function mostrar(k) {
+      actual = k;
+      paneles.forEach(function (panel, n) {
+        panel.classList.toggle('activo', n === k);
+        pestanas[n].setAttribute('aria-selected', String(n === k));
+        pestanas[n].tabIndex = n === k ? 0 : -1;
+      });
+      if (caja.classList.contains('vista')) contar(paneles[k]);
+    }
+
+    caja.classList.add('viva');
+    mostrar(0);
+    if (hayObservador) {
+      var alVerlo = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        alVerlo.disconnect();
+        caja.classList.add('vista');
+        contar(paneles[actual]);
+      }, { threshold: 0.2 });
+      alVerlo.observe(caja);
+    }
+  })();
+
   var pendiente = false;
   function alMover() {
     if (pendiente) return;
